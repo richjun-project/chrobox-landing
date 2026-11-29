@@ -5,8 +5,16 @@
     <link>https://chrobox.net/ko/blog</link>
     <description>타임박싱과 생산성에 대한 인사이트, 팁, 전략을 공유합니다. Chrobox로 더 효율적인 하루를 만드세요.</description>
     <language>ko</language>
-    <lastBuildDate>Sat, 28 Nov 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 30 Nov 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://chrobox.net/ko/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>12월 계획표: 연말 4주를 시간 칸으로 나누는 법</title>
+      <link>https://chrobox.net/ko/blog/december-plan-five-weeks</link>
+      <guid isPermaLink="true">https://chrobox.net/ko/blog/december-plan-five-weeks</guid>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 GMT</pubDate>
+      <description>12월 계획표는 날짜 칸을 채우기보다 주마다 쓸 수 있는 시간 칸을 먼저 세고, 그 안에 12월에 끝낼 일 세 가지를 나눠 넣으면 지켜집니다. 2026년 12월 주차표와 칸 세는 표, 송년회 주 시간표를 정리했습니다.</description>
+      <category>생산성</category>
+    </item>
     <item>
       <title>일정관리 잘하는 법: 약속·마감·할 일을 한 줄 시간표에 놓기</title>
       <link>https://chrobox.net/ko/blog/schedule-management-one-timeline</link>
