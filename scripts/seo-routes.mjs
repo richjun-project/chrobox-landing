@@ -64,6 +64,12 @@ function discoverBlogSources() {
 }
 
 const BLOG_SOURCES = discoverBlogSources();
+const DAILY_SOURCE = 'src/data/blogDaily.ts';
+// Translation packs for the 18 non-en/ko locales (titles, excerpts, list copy).
+const LOCALIZED_SOURCES = readdirSync(join(PROJECT_ROOT, 'src', 'data', 'localized'))
+  .filter((filename) => filename.endsWith('.ts'))
+  .sort()
+  .map((filename) => `src/data/localized/${filename}`);
 
 // Daily posts are written in en, ko, or both (src/data/blogDaily.ts) and have no
 // page in the other locales, so their route groups carry only those languages.
@@ -335,6 +341,13 @@ export function htmlLangForLocale(localeCode) {
 
 export function getSeoRouteGroups() {
   const blogLastmod = latestSourceDate(BLOG_SOURCES);
+  // The 18 translated /<lc>/blog lists never show daily posts (those exist only in
+  // en/ko — see getBlogPosts), so a new daily post must not move their lastmod.
+  // Counting blogDaily.ts here bumped all 18 lists every morning with no change on them.
+  const localeBlogListLastmod = latestSourceDate([
+    ...BLOG_SOURCES.filter((source) => source !== DAILY_SOURCE),
+    ...LOCALIZED_SOURCES,
+  ]);
   const taxonomyLastmod = latestSourceDate([TAXONOMY_SOURCE]);
   const blogEntryBySlug = new Map(extractBlogEntries(BLOG_SOURCES).map((entry) => [entry.slug, entry]));
   const dailyLanguages = extractDailyLanguages();
@@ -357,7 +370,13 @@ export function getSeoRouteGroups() {
 
   const groups = [
     routeGroup('/', { changefreq: 'weekly', priority: '1.0', lastmod: siteLastmod, section: 'pages' }),
-    routeGroup('/blog', { changefreq: 'weekly', priority: '0.9', lastmod: blogLastmod, section: 'pages' }),
+    routeGroup('/blog', {
+      changefreq: 'weekly',
+      priority: '0.9',
+      lastmod: blogLastmod,
+      localeLastmod: localeBlogListLastmod !== blogLastmod ? localeBlogListLastmod : undefined,
+      section: 'pages',
+    }),
     routeGroup('/templates', { changefreq: 'weekly', priority: '0.9', lastmod: templateLastmod, section: 'pages' }),
     routeGroup('/compare', { changefreq: 'monthly', priority: '0.85', lastmod: comparisonLastmod, section: 'pages' }),
     // A category page lists its member posts, so it changes when one of them does —
