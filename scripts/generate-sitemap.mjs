@@ -40,11 +40,22 @@ function escapeXml(value) {
 }
 
 // en/ko carry the original copy; the other locales are translations that can be
-// revised on their own schedule (group.localeLastmod).
+// revised on their own schedule (group.localeLastmod: one date for all of them, or
+// a date per locale when each locale has its own source).
 function lastmodFor(group, localeCode) {
-  return group.localeLastmod && localeCode !== 'en' && localeCode !== 'ko'
+  if (!group.localeLastmod || localeCode === 'en' || localeCode === 'ko') {
+    return group.lastmod;
+  }
+  return typeof group.localeLastmod === 'string'
     ? group.localeLastmod
-    : group.lastmod;
+    : group.localeLastmod[localeCode] ?? group.lastmod;
+}
+
+function groupDates(group) {
+  const localeDates = typeof group.localeLastmod === 'object' && group.localeLastmod
+    ? Object.values(group.localeLastmod)
+    : [group.localeLastmod];
+  return [group.lastmod, ...localeDates].filter(Boolean);
 }
 
 function renderUrlEntry(path, group, localeCode) {
@@ -112,7 +123,7 @@ for (const section of SECTION_ORDER) {
   writeFileSync(path, xml);
 
   const lastmod = groups
-    .flatMap((group) => [group.lastmod, group.localeLastmod].filter(Boolean))
+    .flatMap(groupDates)
     .reduce((latest, date) => (date > latest ? date : latest), '0000-00-00');
   const urlCount = (xml.match(/<url>/g) || []).length;
   sections.push({ filename, lastmod, urlCount });

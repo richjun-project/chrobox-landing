@@ -70,6 +70,13 @@ const LOCALIZED_SOURCES = readdirSync(join(PROJECT_ROOT, 'src', 'data', 'localiz
   .filter((filename) => filename.endsWith('.ts'))
   .sort()
   .map((filename) => `src/data/localized/${filename}`);
+// One pack per locale (zh-CN → zhCN.ts, pt-BR → ptBR.ts); the rest (index, types,
+// uiCopy) is shared by every translated page.
+const localizedPackSource = (localeCode) =>
+  `src/data/localized/${localeCode.replace(/-([A-Za-z])/g, (_, letter) => letter.toUpperCase())}.ts`;
+const LOCALIZED_SHARED_SOURCES = LOCALIZED_SOURCES.filter(
+  (source) => !ALL_SEO_LOCALES.some((locale) => localizedPackSource(locale.code) === source),
+);
 
 // Daily posts are written in en, ko, or both (src/data/blogDaily.ts) and have no
 // page in the other locales, so their route groups carry only those languages.
@@ -344,10 +351,22 @@ export function getSeoRouteGroups() {
   // The 18 translated /<lc>/blog lists never show daily posts (those exist only in
   // en/ko — see getBlogPosts), so a new daily post must not move their lastmod.
   // Counting blogDaily.ts here bumped all 18 lists every morning with no change on them.
-  const localeBlogListLastmod = latestSourceDate([
-    ...BLOG_SOURCES.filter((source) => source !== DAILY_SOURCE),
-    ...LOCALIZED_SOURCES,
-  ]);
+  // Each list shows only its own pack's titles and excerpts, so a fix in ar.ts moves
+  // /ar/blog alone — one shared date bumped all 18 for a change on one of them.
+  const nonDailyBlogSources = BLOG_SOURCES.filter((source) => source !== DAILY_SOURCE);
+  const localeBlogListLastmod = Object.fromEntries(
+    SEO_LOCALES.filter((locale) => locale.code !== 'en' && locale.code !== 'ko').map((locale) => {
+      const pack = localizedPackSource(locale.code);
+      return [
+        locale.code,
+        latestSourceDate([
+          ...nonDailyBlogSources,
+          ...LOCALIZED_SHARED_SOURCES,
+          ...(LOCALIZED_SOURCES.includes(pack) ? [pack] : []),
+        ]),
+      ];
+    }),
+  );
   const taxonomyLastmod = latestSourceDate([TAXONOMY_SOURCE]);
   const blogEntryBySlug = new Map(extractBlogEntries(BLOG_SOURCES).map((entry) => [entry.slug, entry]));
   const dailyLanguages = extractDailyLanguages();
@@ -374,7 +393,7 @@ export function getSeoRouteGroups() {
       changefreq: 'weekly',
       priority: '0.9',
       lastmod: blogLastmod,
-      localeLastmod: localeBlogListLastmod !== blogLastmod ? localeBlogListLastmod : undefined,
+      localeLastmod: localeBlogListLastmod,
       section: 'pages',
     }),
     routeGroup('/templates', { changefreq: 'weekly', priority: '0.9', lastmod: templateLastmod, section: 'pages' }),
