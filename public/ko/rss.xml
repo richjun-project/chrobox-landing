@@ -5,8 +5,16 @@
     <link>https://chrobox.net/ko/blog</link>
     <description>타임박싱과 생산성에 대한 인사이트, 팁, 전략을 공유합니다. Chrobox로 더 효율적인 하루를 만드세요.</description>
     <language>ko</language>
-    <lastBuildDate>Sun, 13 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://chrobox.net/ko/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>새해 계획 세우는 법: 목표를 시간 칸으로 바꾸는 4주 시작표</title>
+      <link>https://chrobox.net/ko/blog/new-year-plan-weekly-blocks</link>
+      <guid isPermaLink="true">https://chrobox.net/ko/blog/new-year-plan-weekly-blocks</guid>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+      <description>새해 계획은 목표를 한 주 분량으로 나누고, 그 분량을 요일과 시각이 정해진 칸에 넣은 뒤 1월 4일(월)부터 4주 동안 시험해 보면 지켜집니다. 4주 시작표와 2027년 연휴 10번에 맞춘 점검표를 정리했습니다.</description>
+      <category>생산성</category>
+    </item>
     <item>
       <title>대학생 겨울방학 계획: 종강부터 2월 말까지 10주 시간표</title>
       <link>https://chrobox.net/ko/blog/college-winter-break-10-weeks</link>
