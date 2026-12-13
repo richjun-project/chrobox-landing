@@ -353,18 +353,24 @@ export function getSeoRouteGroups() {
   // Counting blogDaily.ts here bumped all 18 lists every morning with no change on them.
   // Each list shows only its own pack's titles and excerpts, so a fix in ar.ts moves
   // /ar/blog alone — one shared date bumped all 18 for a change on one of them.
+  // The English bodies also live in the blog batch files, but a translated list never
+  // shows them: it changes when its pack does (titles, excerpts) or when a post is added
+  // or substantively revised (the post's own localesDate). Counting the batch files'
+  // commit date moved all 18 lists for a one-line edit to an English body.
   const nonDailyBlogSources = BLOG_SOURCES.filter((source) => source !== DAILY_SOURCE);
+  const latestTranslatedPostDate = extractBlogEntries(nonDailyBlogSources)
+    .map((entry) => entry.localesDate)
+    .filter(Boolean)
+    .sort()
+    .pop();
   const localeBlogListLastmod = Object.fromEntries(
     SEO_LOCALES.filter((locale) => locale.code !== 'en' && locale.code !== 'ko').map((locale) => {
       const pack = localizedPackSource(locale.code);
-      return [
-        locale.code,
-        latestSourceDate([
-          ...nonDailyBlogSources,
-          ...LOCALIZED_SHARED_SOURCES,
-          ...(LOCALIZED_SOURCES.includes(pack) ? [pack] : []),
-        ]),
-      ];
+      const packDate = latestSourceDate([
+        ...LOCALIZED_SHARED_SOURCES,
+        ...(LOCALIZED_SOURCES.includes(pack) ? [pack] : []),
+      ]);
+      return [locale.code, [packDate, latestTranslatedPostDate].filter(Boolean).sort().pop()];
     }),
   );
   const taxonomyLastmod = latestSourceDate([TAXONOMY_SOURCE]);
