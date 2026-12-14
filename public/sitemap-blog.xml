@@ -21553,4 +21553,12 @@
     <xhtml:link rel="alternate" hreflang="ko" href="https://chrobox.net/ko/blog/new-year-plan-weekly-blocks"/>
   </url>
 
+  <url>
+    <loc>https://chrobox.net/ko/blog/year-end-review-one-page</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://chrobox.net/ko/blog/year-end-review-one-page"/>
+  </url>
+
 </urlset>
