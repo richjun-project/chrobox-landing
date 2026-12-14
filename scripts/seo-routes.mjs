@@ -142,7 +142,9 @@ function extractBlogEntries(relativePaths) {
       const localesDate = [date, localesUpdatedMatch?.[1]].filter(Boolean).sort().pop();
 
       if (!entries.has(slug) || (date && !entries.get(slug).date)) {
-        entries.set(slug, { date, localesDate });
+        // `published` and `source` let list pages tell a new or retitled post (the card
+        // changes) from a body-only revision (the card stays the same).
+        entries.set(slug, { date, localesDate, published: dateMatch?.[1], source: relativePath });
       }
     }
   }
@@ -263,6 +265,37 @@ function resolveSourceDate(relativePaths, key) {
   return new Date(latestMs).toISOString().slice(0, 10);
 }
 
+/*
+ * List and category pages show post cards — title, excerpt, category — never a body.
+ * Dating them by whole-file commits moved every list whenever a body was edited
+ * (12/14: fixing two posts' bodies moved 18 locale lists and 20 category pages with no
+ * visible change). These dates come only from commits whose diff added or removed one
+ * of those card lines.
+ */
+const LISTING_LINE = '^[[:space:]]*(title|excerpt|category):';
+
+function listingChangeDates(relativePath) {
+  const key = `listing:${relativePath}`;
+
+  if (!(key in resolvedDates)) {
+    const committed = (git(['log', '--format=%H %cs', `-G${LISTING_LINE}`, '--', relativePath]) ?? '')
+      .split('\n')
+      .filter(Boolean)
+      .map((line) => line.split(' '))
+      .filter(([sha, date]) => !SHALLOW_BOUNDARY.has(sha) && /^\d{4}-\d{2}-\d{2}$/.test(date))
+      .map(([, date]) => date);
+    // Uncommitted card edits (local build) — today is the honest date.
+    const pending = git(['diff', 'HEAD', '--name-only', `-G${LISTING_LINE}`, '--', relativePath]) ? [today()] : [];
+    // A shallow clone cuts the history short; the committed manifest has the rest.
+    const recorded = IS_SHALLOW && Array.isArray(manifest[key]) ? manifest[key] : [];
+    resolvedDates[key] = [...new Set([...committed, ...pending, ...recorded])].sort();
+  }
+
+  return resolvedDates[key];
+}
+
+const latestListingDate = (relativePaths) => relativePaths.flatMap(listingChangeDates).sort().pop();
+
 /** Full-history builds refresh the committed manifest that shallow CI builds fall back to. */
 export function writeLastmodManifest() {
   if (IS_SHALLOW || !git(['rev-parse', '--git-dir'])) {
@@ -353,26 +386,42 @@ export function getSeoRouteGroups() {
   // Counting blogDaily.ts here bumped all 18 lists every morning with no change on them.
   // Each list shows only its own pack's titles and excerpts, so a fix in ar.ts moves
   // /ar/blog alone — one shared date bumped all 18 for a change on one of them.
-  // The English bodies also live in the blog batch files, but a translated list never
-  // shows them: it changes when its pack does (titles, excerpts) or when a post is added
-  // or substantively revised (the post's own localesDate). Counting the batch files'
-  // commit date moved all 18 lists for a one-line edit to an English body.
+  // A list shows cards, not bodies: it changes when a post is added or a card line
+  // (title, excerpt, category) changes — in its own pack for a translated list. Neither
+  // the batch files' nor the pack's whole-file commit date will do: both also hold the
+  // bodies, so a one-line body fix moved all 18 lists (12/13, 12/14).
   const nonDailyBlogSources = BLOG_SOURCES.filter((source) => source !== DAILY_SOURCE);
-  const latestTranslatedPostDate = extractBlogEntries(nonDailyBlogSources)
-    .map((entry) => entry.localesDate)
+  const latestTranslatedPostPublished = extractBlogEntries(nonDailyBlogSources)
+    .map((entry) => entry.published)
     .filter(Boolean)
     .sort()
     .pop();
+  const sharedPackDate = latestSourceDate(LOCALIZED_SHARED_SOURCES);
   const localeBlogListLastmod = Object.fromEntries(
     SEO_LOCALES.filter((locale) => locale.code !== 'en' && locale.code !== 'ko').map((locale) => {
       const pack = localizedPackSource(locale.code);
-      const packDate = latestSourceDate([
-        ...LOCALIZED_SHARED_SOURCES,
-        ...(LOCALIZED_SOURCES.includes(pack) ? [pack] : []),
-      ]);
-      return [locale.code, [packDate, latestTranslatedPostDate].filter(Boolean).sort().pop()];
+      const packCardDate = LOCALIZED_SOURCES.includes(pack) ? latestListingDate([pack]) : undefined;
+      return [locale.code, [sharedPackDate, packCardDate, latestTranslatedPostPublished].filter(Boolean).sort().pop()];
     }),
   );
+  const allBlogEntries = extractBlogEntries(BLOG_SOURCES);
+  const blogListLastmod = [latestListingDate(BLOG_SOURCES), ...allBlogEntries.map((entry) => entry.published)]
+    .filter(Boolean)
+    .sort()
+    .pop() ?? blogLastmod;
+  // A member's revision counts for a category page only if it changed the member's card
+  // that day — a revision that kept the title and excerpt leaves the page as it was.
+  const allPackCardDates = new Set(
+    LOCALIZED_SOURCES.filter((source) => !LOCALIZED_SHARED_SOURCES.includes(source)).flatMap(listingChangeDates),
+  );
+  const cardDate = (entry) => [
+    entry.published,
+    entry.date && listingChangeDates(entry.source).includes(entry.date) ? entry.date : undefined,
+  ].filter(Boolean).sort().pop();
+  const localeCardDate = (entry) => [
+    cardDate(entry),
+    entry.localesDate && allPackCardDates.has(entry.localesDate) ? entry.localesDate : undefined,
+  ].filter(Boolean).sort().pop();
   const taxonomyLastmod = latestSourceDate([TAXONOMY_SOURCE]);
   const blogEntryBySlug = new Map(extractBlogEntries(BLOG_SOURCES).map((entry) => [entry.slug, entry]));
   const dailyLanguages = extractDailyLanguages();
@@ -398,7 +447,7 @@ export function getSeoRouteGroups() {
     routeGroup('/blog', {
       changefreq: 'weekly',
       priority: '0.9',
-      lastmod: blogLastmod,
+      lastmod: blogListLastmod,
       localeLastmod: localeBlogListLastmod,
       section: 'pages',
     }),
@@ -408,8 +457,8 @@ export function getSeoRouteGroups() {
     // not whenever any blog source file is committed (which moved all 120 at once).
     ...extractCategoryMembers().map(({ slug, members }) => {
       const entries = members.map((member) => blogEntryBySlug.get(member)).filter(Boolean);
-      const lastmod = latestDate([taxonomyLastmod, ...entries.map((entry) => entry.date)]) ?? blogLastmod;
-      const localesDate = latestDate([taxonomyLastmod, ...entries.map((entry) => entry.localesDate)]);
+      const lastmod = latestDate([taxonomyLastmod, ...entries.map(cardDate)]) ?? blogLastmod;
+      const localesDate = latestDate([taxonomyLastmod, ...entries.map(localeCardDate)]);
       return routeGroup(`/blog/category/${slug}`, {
         changefreq: 'weekly',
         priority: '0.85',

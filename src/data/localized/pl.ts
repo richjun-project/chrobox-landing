@@ -921,7 +921,7 @@ export const pack: LocalizedContentPack = {
         },
         {
           question: 'Jakie narzędzia najlepiej sprawdzają się w time-boxingu zespołowym?',
-          answer: 'Najlepszy zestaw to połączenie wspólnego kalendarza (dla widoczności bloków), narzędzia do zarządzania projektami (do przydzielania zadań) oraz dedykowanej aplikacji do time-boxingu, takiej jak Chrobox, do indywidualnej pracy. Synchronizacja międzyplatformowa w Chrobox sprawia, że wszyscy członkowie zespołu – niezależnie od tego, czy korzystają z systemu iOS, macOS, czy pracują zdalnie – bez przeszkód korzystają z tej samej struktury czasu.',
+          answer: 'Najlepiej sprawdza się połączenie wspólnego kalendarza, który pokazuje bloki, narzędzia do zarządzania projektami do przydzielania zadań oraz osobistej aplikacji do time-boxingu do własnej realizacji. Chrobox odpowiada za tę ostatnią część: to osobisty planer na iPhone\'a i Androida bez wspólnej przestrzeni roboczej, więc wspólne bloki zespołu zostają we wspólnym kalendarzu, a każdy planuje wokół nich własne bloki czasu.',
         },
       ],
     },
@@ -3148,7 +3148,7 @@ Time-boxing opiera się na jednej fundamentalnej obserwacji: zadania pochłaniaj
 
 ## Pierwsze kroki z Chrobox
 
-Chrobox został zaprojektowany specjalnie z myślą o początkujących i zaawansowanych użytkownikach time-boxingu. Aplikacja przeprowadza Cię przez tworzenie pierwszych bloków czasu, automatycznie śledzi rzeczywisty czas i dostarcza cotygodniowych wniosków dotyczących Twoich wzorców. Dostępna na iOS i macOS z synchronizacją w czasie rzeczywistym, więc Twój plan zawsze jest przy Tobie.
+Chrobox to aplikacja na iPhone'a i Androida zbudowana wokół tej rutyny. Każde zadanie umieszczasz na dziennej osi czasu z godziną rozpoczęcia i długością, dostajesz powiadomienie, gdy blok się zaczyna, i możesz włączyć minutnik skupienia, który raz odlicza długość bloku. Krótkie podsumowanie dnia zamyka dzień. Szczegółowe statystyki są częścią Pro.
 
 Zacznij jutro od trzech bloków czasu: jednego na Twoje najważniejsze zadanie, jednego na e-maile i jednego bufora. To wszystko. Buduj dalej od tego punktu.`,
     'time-boxing-for-teams': `## Dlaczego zespoły zmagają się z produktywnością inaczej niż jednostki
@@ -3183,9 +3183,9 @@ Zespoły Agile już stosują time-boxing na poziomie sprintu (bloki dwutygodniow
 
 Zespoły składają się zarówno z osób porannych, jak i wieczornych, zarówno ze specjalistów od pracy głębokiej, jak i uniwersalnych, nastawionych na współpracę. Dobry zespołowy system time-boxingu uwzględnia to, definiując wspólne okna dostępności (np. 10:00–12:00 i 14:00–16:00 na współpracę), pozostawiając resztę czasu indywidualnej autonomii.
 
-## Koordynacja międzyplatformowa z Chrobox
+## Miejsce Chrobox w pracy zespołu
 
-Jednym z największych punktów tarcia w zespołowym time-boxingu jest fragmentacja narzędzi — część członków zespołu korzysta z iOS, inni z macOS, a niektórzy pracują zdalnie. Synchronizacja między platformami w Chrobox zapewnia, że struktury czasowe pozostają spójne niezależnie od urządzenia czy lokalizacji. Kiedy ustawiony jest blok zespołowy, widzi go każdy. Kiedy blok czasu zostaje ukończony, dane są dostępne do raportowania na poziomie zespołu.
+Chrobox to osobisty planer na iPhone'a i Androida, a nie narzędzie zespołowe: nie ma wspólnej przestrzeni roboczej, a członkowie zespołu nie widzą w nim nawzajem swoich bloków czasu. W zespole odpowiada za część indywidualną. Wspólne bloki zespołu, takie jak poranne spotkanie i okna współpracy, trzymaj we wspólnym kalendarzu. Jeśli ten kalendarz jest w Twoim telefonie, Chrobox pokazuje jego wydarzenia na Twojej dziennej osi czasu, więc swoje bloki głębokiej pracy możesz układać w przerwach między nimi.
 
 ## Mierzenie sukcesu zespołowego time-boxingu
 

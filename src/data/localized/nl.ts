@@ -921,7 +921,7 @@ export const pack: LocalizedContentPack = {
         },
         {
           question: 'Welke tools werken het best voor timeboxing in teams?',
-          answer: 'De beste opzet combineert een gedeelde agenda voor inzicht in de tijdsblokken, een projectmanagementtool voor taaktoewijzing en een speciale timeboxing-app zoals Chrobox voor individuele uitvoering. De cross-platform synchronisatie van Chrobox zorgt ervoor dat alle teamleden — of ze nu iOS of macOS gebruiken, of op afstand werken — moeiteloos dezelfde tijdsstructuur delen.',
+          answer: 'De beste combinatie is een gedeelde agenda om blokken zichtbaar te maken, een projectmanagementtool om taken toe te wijzen en een persoonlijke time-boxing-app voor de eigen uitvoering. Chrobox dekt dat laatste deel: het is een persoonlijke planner voor iPhone en Android zonder gedeelde werkruimte, dus de gezamenlijke blokken van het team blijven in de gedeelde agenda en iedereen plant zijn eigen timeboxen daaromheen.',
         },
       ],
     },
@@ -3158,7 +3158,7 @@ Time-boxing draait om één fundamenteel inzicht: taken nemen zoveel tijd in bes
 
 ## Aan de slag met Chrobox
 
-Chrobox is speciaal ontworpen voor zowel beginners als experts in time-boxing. De app begeleidt je bij het maken van je eerste timeboxen, houdt je werkelijke tijd automatisch bij en geeft wekelijks inzicht in je patronen. Beschikbaar op iOS en macOS met realtime synchronisatie, zodat je plan altijd bij je is.
+Chrobox is een app voor iPhone en Android die rond deze routine is gebouwd. Je zet elke taak met een begintijd en een duur op een dagtijdlijn, krijgt een melding wanneer de timebox begint en kunt een focustimer starten die één keer aftelt over de lengte van de timebox. Een korte dagelijkse terugblik sluit de dag af. Gedetailleerde statistieken horen bij Pro.
 
 Begin morgen met drie timeboxen: één voor je belangrijkste taak, één voor e-mail en één buffer. Dat is alles. Bouw van daaruit verder.
 `,
@@ -3194,9 +3194,9 @@ Agile teams gebruiken time-boxing al op sprintniveau (boxen van 2 weken). De kan
 
 Teams bestaan zowel uit ochtendmensen als avondmensen, zowel uit deep-workspecialisten als samenwerkende generalisten. Een goed time-boxingsysteem voor teams houdt hier rekening mee door gedeelde beschikbaarheidsvensters te bepalen (bijv. 10-12 uur en 14-16 uur voor samenwerking) en de resterende tijd over te laten aan individuele autonomie.
 
-## Platformoverstijgende coördinatie met Chrobox
+## Waar Chrobox past in een team
 
-Een van de grootste wrijvingspunten bij time-boxing in teams is versnippering van tools — sommige teamleden gebruiken iOS, anderen macOS, sommigen werken op afstand. Dankzij de platformoverstijgende synchronisatie van Chrobox zijn tijdstructuren consistent, ongeacht apparaat of locatie. Als er een teamblok wordt ingesteld, ziet iedereen het. Als een timebox is afgerond, zijn de gegevens beschikbaar voor rapportage op teamniveau.
+Chrobox is een persoonlijke planner voor iPhone en Android, geen teamtool: er is geen gedeelde werkruimte en teamleden kunnen elkaars timeboxen er niet in zien. In een team neemt het het individuele deel voor zijn rekening. Zet de gezamenlijke blokken van het team, zoals de ochtendafstemming en de samenwerkingsvensters, in de gedeelde agenda. Staat die agenda op je telefoon, dan toont Chrobox de afspraken ervan op je dagtijdlijn, zodat je je eigen deep-work-timeboxen in de gaten ertussen kunt plaatsen.
 
 ## Het succes van time-boxing in teams meten
 

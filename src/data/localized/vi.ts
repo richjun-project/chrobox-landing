@@ -921,7 +921,7 @@ export const pack: LocalizedContentPack = {
         },
         {
           question: 'Những công cụ nào hoạt động hiệu quả nhất cho việc time-boxing nhóm?',
-          answer: 'Sự kết hợp tốt nhất là sử dụng một lịch chung để hiển thị các khung giờ, một công cụ quản lý dự án để giao việc, và một ứng dụng chuyên dụng như Chrobox để từng cá nhân thực thi. Khả năng đồng bộ hóa đa nền tảng của Chrobox đảm bảo mọi thành viên — dù dùng iOS, macOS hay làm việc từ xa — đều có chung một cấu trúc thời gian một cách mượt mà.',
+          answer: 'Cách kết hợp tốt nhất là lịch dùng chung để các khối thời gian hiển thị rõ, công cụ quản lý dự án để giao việc và một ứng dụng time-boxing cá nhân để tự thực hiện. Chrobox đảm nhận phần cuối: đây là công cụ lập kế hoạch cá nhân cho iPhone và Android, không có không gian làm việc chung, nên các khối chung của nhóm nằm trên lịch dùng chung và mỗi người tự sắp time box của mình xung quanh chúng.',
         },
       ],
     },
@@ -3158,7 +3158,7 @@ Time-boxing có một nhận thức nền tảng: các nhiệm vụ sẽ tiêu t
 
 ## Bắt đầu với Chrobox
 
-Chrobox được thiết kế dành riêng cho cả người mới bắt đầu lẫn chuyên gia trong time-boxing. Ứng dụng hướng dẫn bạn tạo ra những time box đầu tiên, tự động theo dõi thời gian thực tế của bạn, và cung cấp những phân tích hàng tuần về các khuôn mẫu của bạn. Có mặt trên iOS và macOS với đồng bộ thời gian thực, để kế hoạch của bạn luôn ở bên bạn.
+Chrobox là ứng dụng iPhone và Android được xây dựng quanh thói quen này. Bạn đặt từng việc lên dòng thời gian trong ngày với giờ bắt đầu và độ dài, nhận thông báo khi time box bắt đầu, và có thể bật hẹn giờ tập trung đếm ngược một lần theo độ dài của time box. Một phần tổng kết ngày ngắn khép lại ngày. Thống kê chi tiết thuộc gói Pro.
 
 Hãy bắt đầu với ba time box vào ngày mai: một cho nhiệm vụ quan trọng nhất của bạn, một cho email, và một khối đệm. Chỉ vậy thôi. Xây dựng dần từ đó.
 `,
@@ -3194,9 +3194,9 @@ Các nhóm Agile đã sử dụng time-boxing ở cấp độ sprint (các hộp
 
 Các nhóm bao gồm cả người thích làm việc buổi sáng và người thích làm việc buổi tối, cả chuyên gia deep work lẫn người tổng quát thiên về cộng tác. Một hệ thống time-boxing nhóm tốt sẽ đáp ứng điều này bằng cách xác định các khung giờ khả dụng chung (ví dụ: 10 giờ sáng-12 giờ trưa và 2-4 giờ chiều để cộng tác) trong khi để lại thời gian còn lại cho sự tự chủ cá nhân.
 
-## Phối hợp đa nền tảng với Chrobox
+## Vai trò của Chrobox trong nhóm
 
-Một trong những điểm ma sát lớn nhất trong time-boxing theo nhóm là sự phân mảnh công cụ — một số thành viên dùng iOS, người khác dùng macOS, một số làm việc từ xa. Đồng bộ đa nền tảng của Chrobox đảm bảo rằng các cấu trúc thời gian luôn nhất quán bất kể thiết bị hay địa điểm. Khi một khối của nhóm được thiết lập, mọi người đều thấy nó. Khi một time box hoàn thành, dữ liệu sẽ có sẵn để báo cáo ở cấp độ nhóm.
+Chrobox là công cụ lập kế hoạch cá nhân cho iPhone và Android, không phải công cụ làm việc nhóm: không có không gian làm việc chung, và các thành viên không thể xem time box của nhau trong đó. Trong nhóm, Chrobox đảm nhận phần cá nhân. Hãy đặt các khối chung của nhóm, như cuộc họp buổi sáng và các khung giờ cộng tác, trên lịch dùng chung. Nếu lịch đó có trên điện thoại của bạn, Chrobox sẽ hiển thị các sự kiện của nó trên dòng thời gian trong ngày, để bạn xếp các time box làm việc sâu của riêng mình vào những khoảng trống giữa chúng.
 
 ## Đo lường thành công của Time-Boxing theo nhóm
 

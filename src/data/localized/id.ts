@@ -921,7 +921,7 @@ export const pack: LocalizedContentPack = {
         },
         {
           question: 'Alat apa yang paling cocok untuk timeboxing tim?',
-          answer: 'Kombinasi terbaik adalah menggunakan kalender bersama untuk visibilitas jadwal, alat manajemen proyek untuk pembagian tugas, dan aplikasi timeboxing khusus seperti Chrobox untuk eksekusi individu. Sinkronisasi lintas platform Chrobox memastikan semua anggota tim — baik yang menggunakan iOS, macOS, atau bekerja jarak jauh — dapat berbagi struktur waktu yang sama tanpa hambatan.',
+          answer: 'Kombinasi terbaik adalah kalender bersama agar blok terlihat, alat manajemen proyek untuk membagi tugas, dan aplikasi time-boxing pribadi untuk pelaksanaan individu. Chrobox menangani bagian terakhir: ini adalah perencana pribadi untuk iPhone dan Android tanpa ruang kerja bersama, jadi blok bersama tim tetap di kalender bersama dan setiap orang merencanakan kotak waktunya sendiri di sekitarnya.',
         },
       ],
     },
@@ -3158,7 +3158,7 @@ Time-boxing memiliki satu wawasan fundamental: tugas akan menghabiskan berapa pu
 
 ## Memulai dengan Chrobox
 
-Chrobox dirancang khusus baik untuk pemula maupun ahli time-boxing. Aplikasi ini memandu Anda melalui pembuatan kotak waktu pertama Anda, melacak waktu aktual Anda secara otomatis, dan memberikan wawasan mingguan tentang pola Anda. Tersedia di iOS dan macOS dengan sinkronisasi real-time, sehingga rencana Anda selalu bersama Anda.
+Chrobox adalah aplikasi iPhone dan Android yang dibangun untuk rutinitas ini. Anda menaruh setiap tugas di linimasa harian dengan waktu mulai dan durasi, menerima notifikasi saat kotak waktu dimulai, dan dapat menyalakan pengatur waktu fokus yang menghitung mundur satu kali sepanjang durasi kotak waktu. Tinjauan harian singkat menutup hari. Statistik terperinci adalah bagian dari Pro.
 
 Mulailah dengan tiga kotak waktu besok: satu untuk tugas terpenting Anda, satu untuk email, dan satu buffer. Itu saja. Bangun dari sana.
 `,
@@ -3194,9 +3194,9 @@ Tim Agile sudah menggunakan time-boxing pada tingkat sprint (kotak 2 minggu). Pe
 
 Tim berisi baik orang pagi maupun orang malam, baik spesialis deep-work maupun generalis kolaboratif. Sistem time-boxing tim yang baik mengakomodasi ini dengan mendefinisikan jendela ketersediaan bersama (misalnya, 10 pagi-12 siang dan 2-4 sore untuk kolaborasi) sambil menyisakan waktu lainnya untuk otonomi individu.
 
-## Koordinasi Lintas Platform dengan Chrobox
+## Peran Chrobox dalam Tim
 
-Salah satu titik gesekan terbesar dalam time-boxing tim adalah fragmentasi alat — beberapa anggota tim menggunakan iOS, yang lain macOS, beberapa bekerja jarak jauh. Sinkronisasi lintas platform Chrobox memastikan struktur waktu tetap konsisten terlepas dari perangkat atau lokasi. Ketika blok tim ditetapkan, semua orang melihatnya. Ketika kotak waktu selesai, data tersedia untuk pelaporan tingkat tim.
+Chrobox adalah perencana pribadi untuk iPhone dan Android, bukan alat tim: tidak ada ruang kerja bersama, dan anggota tim tidak dapat melihat kotak waktu satu sama lain di dalamnya. Dalam tim, Chrobox menangani bagian individu. Simpan blok bersama tim, seperti rapat pagi dan jendela kolaborasi, di kalender bersama. Jika kalender itu ada di ponsel Anda, Chrobox menampilkan acaranya di linimasa harian Anda, sehingga Anda dapat menempatkan kotak waktu kerja mendalam Anda sendiri di sela-selanya.
 
 ## Mengukur Keberhasilan Time-Boxing Tim
 

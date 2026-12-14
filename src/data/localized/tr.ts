@@ -921,7 +921,7 @@ export const pack: LocalizedContentPack = {
         },
         {
           question: 'Ekip düzeyinde time-boxing için en iyi araçlar hangileridir?',
-          answer: 'En iyi kurulum; blok görünürlüğü için ortak bir takvimi, görev ataması için bir proje yönetim aracını ve bireysel uygulama için Chrobox gibi özel bir time-boxing uygulamasını bir araya getirir. Chrobox\'ın platformlar arası senkronizasyonu, ister iOS ister macOS kullansın veya uzaktan çalışsın, tüm ekip üyelerinin aynı zaman yapısını sorunsuz bir şekilde paylaşmasını sağlar.',
+          answer: 'En iyi kurulum, blokları görünür kılan paylaşılan bir takvim, görev atamak için bir proje yönetim aracı ve bireysel uygulama için kişisel bir time-boxing uygulamasını bir araya getirir. Chrobox son kısmı üstlenir: ortak çalışma alanı olmayan, iPhone ve Android için kişisel bir planlayıcıdır; bu yüzden takımın ortak blokları paylaşılan takvimde kalır ve herkes kendi zaman kutularını bunların etrafında planlar.',
         },
       ],
     },
@@ -3148,7 +3148,7 @@ Time-boxing'in tek bir temel içgörüsü vardır: görevler kendilerine ayırd�
 
 ## Chrobox İle Başlarken
 
-Chrobox, hem yeni başlayanlar hem de uzmanlar için özel olarak time-boxing'e göre tasarlanmıştır. Uygulama, ilk zaman kutularınızı oluşturma sürecinde size rehberlik eder, gerçek zamanınızı otomatik olarak takip eder ve örüntüleriniz hakkında haftalık içgörüler sunar. Gerçek zamanlı senkronizasyonla iOS ve macOS'ta kullanılabilir, böylece planınız her zaman yanınızda.
+Chrobox, bu rutine göre tasarlanmış bir iPhone ve Android uygulamasıdır. Her görevi bir başlangıç saati ve süreyle günlük zaman çizelgesine yerleştirirsiniz, zaman kutusu başladığında bildirim alırsınız ve zaman kutusunun süresini bir kez geri sayan odak zamanlayıcısını başlatabilirsiniz. Kısa bir günlük değerlendirme günü kapatır. Ayrıntılı istatistikler Pro'nun parçasıdır.
 
 Yarın üç zaman kutusuyla başlayın: en önemli göreviniz için biri, e-posta için biri ve bir tampon. Hepsi bu. Buradan itibaren geliştirin.`,
     'time-boxing-for-teams': `## Takımlar Üretkenlikle Bireylerden Neden Farklı Şekilde Mücadele Eder?
@@ -3183,9 +3183,9 @@ Görev tabanlı atamalardan sonuç tabanlı atamalara geçin. "Pazarlama kampany
 
 Takımlar hem sabah insanlarını hem akşam insanlarını, hem derin çalışma uzmanlarını hem işbirlikçi genelcileri barındırır. İyi bir takım time-boxing sistemi, paylaşılan erişilebilirlik pencereleri tanımlayarak (örneğin işbirliği için 10.00-12.00 ve 14.00-16.00) buna uyum sağlarken, kalan zamanı bireysel özerkliğe bırakır.
 
-## Chrobox İle Platformlar Arası Koordinasyon
+## Chrobox'ın Takımdaki Yeri
 
-Takım time-boxing'inde en büyük sürtünme noktalarından biri araç parçalanmasıdır; bazı takım üyeleri iOS, bazıları macOS kullanır, bazıları uzaktan çalışır. Chrobox'un platformlar arası senkronizasyonu, cihaz veya konumdan bağımsız olarak zaman yapılarının tutarlı kalmasını sağlar. Bir takım bloğu ayarlandığında, herkes onu görür. Bir zaman kutusu tamamlandığında, veriler takım düzeyinde raporlama için kullanılabilir hale gelir.
+Chrobox, iPhone ve Android için kişisel bir planlayıcıdır, takım aracı değildir: ortak bir çalışma alanı yoktur ve takım üyeleri birbirlerinin zaman kutularını göremez. Takımda bireysel kısmı üstlenir. Sabah toplantısı ve iş birliği aralıkları gibi takımın ortak bloklarını paylaşılan takvimde tutun. Bu takvim telefonunuzda ekliyse Chrobox etkinliklerini günlük zaman çizelgenizde gösterir; siz de kendi derin çalışma zaman kutularınızı bunların arasındaki boşluklara yerleştirirsiniz.
 
 ## Takım Time-Boxing Başarısını Ölçmek
 

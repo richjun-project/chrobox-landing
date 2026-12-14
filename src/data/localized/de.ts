@@ -973,7 +973,7 @@ export const pack: LocalizedContentPack = {
         },
         {
           question: 'Welche Tools eignen sich am besten für Timeboxing im Team?',
-          answer: 'Das beste Setup kombiniert einen gemeinsamen Kalender für die Sichtbarkeit der Zeitblöcke, ein Projektmanagement-Tool für die Aufgabenzuweisung und eine dedizierte Timeboxing-App wie Chrobox für die individuelle Umsetzung. Die plattformübergreifende Synchronisierung von Chrobox sorgt dafür, dass alle Teammitglieder – ob auf iOS, macOS oder im Homeoffice – reibungslos dieselbe Zeitstruktur nutzen.',
+          answer: 'Am besten kombinierst du einen gemeinsamen Kalender, der die Blöcke sichtbar macht, ein Projektmanagement-Tool für die Aufgabenverteilung und eine persönliche Timeboxing-App für die eigene Umsetzung. Chrobox deckt den letzten Teil ab: Es ist ein persönlicher Planer für iPhone und Android ohne gemeinsamen Arbeitsbereich, deshalb bleiben die gemeinsamen Blöcke des Teams im gemeinsamen Kalender, und jede Person plant ihre eigenen Timeboxen darum herum.',
         },
       ],
     },
@@ -3158,7 +3158,7 @@ Timeboxing beruht auf einer grundlegenden Einsicht: Aufgaben verbrauchen so viel
 
 ## Der Einstieg mit Chrobox
 
-Chrobox ist speziell für Timeboxing-Einsteiger und -Profis gleichermaßen gemacht. Die App führt dich durch das Anlegen deiner ersten Timeboxen, erfasst deine tatsächliche Zeit automatisch und liefert wöchentliche Einblicke in deine Muster. Verfügbar für iOS und macOS mit Echtzeit-Synchronisation, sodass dein Plan immer dabei ist.
+Chrobox ist eine App für iPhone und Android, die genau auf diese Routine ausgelegt ist. Du legst jede Aufgabe mit Startzeit und Dauer auf eine Tageszeitleiste, bekommst eine Benachrichtigung, wenn die Timebox beginnt, und kannst einen Fokus-Timer starten, der einmal die Länge der Timebox herunterzählt. Ein kurzer Tagesrückblick schließt den Tag ab. Detaillierte Statistiken gehören zu Pro.
 
 Starte morgen mit drei Timeboxen: eine für deine wichtigste Aufgabe, eine für E-Mails und eine als Puffer. Mehr nicht. Bau von dort aus weiter.
 `,
@@ -3194,9 +3194,9 @@ Agile Teams nutzen Timeboxing bereits auf Sprint-Ebene (2-Wochen-Boxen). Die Cha
 
 In Teams gibt es Morgenmenschen und Abendmenschen, Deep-Work-Spezialisten und kollaborative Generalisten. Ein gutes Timeboxing-System für Teams berücksichtigt das, indem es gemeinsame Verfügbarkeitsfenster festlegt (z. B. 10–12 Uhr und 14–16 Uhr für Zusammenarbeit) und die übrige Zeit der individuellen Autonomie überlässt.
 
-## Plattformübergreifende Abstimmung mit Chrobox
+## Welche Rolle Chrobox im Team spielt
 
-Einer der größten Reibungspunkte beim Timeboxing im Team ist die Zersplitterung der Tools — manche im Team nutzen iOS, andere macOS, manche arbeiten remote. Die plattformübergreifende Synchronisation von Chrobox sorgt dafür, dass Zeitstrukturen unabhängig von Gerät oder Standort konsistent bleiben. Sobald ein Team-Block gesetzt ist, sehen ihn alle. Wird eine Timebox abgeschlossen, stehen die Daten für Berichte auf Teamebene bereit.
+Chrobox ist ein persönlicher Planer für iPhone und Android, kein Team-Tool: Es gibt keinen gemeinsamen Arbeitsbereich, und Teammitglieder können die Timeboxen der anderen darin nicht sehen. Im Team übernimmt Chrobox den individuellen Teil. Lege die gemeinsamen Blöcke des Teams, etwa das Morgen-Meeting und die Zeitfenster für Zusammenarbeit, in den gemeinsamen Kalender. Ist dieser Kalender auf deinem Handy eingerichtet, zeigt Chrobox seine Termine auf deiner Tageszeitleiste an, und du planst deine eigenen Deep-Work-Timeboxen in die Lücken dazwischen.
 
 ## Den Erfolg von Timeboxing im Team messen
 

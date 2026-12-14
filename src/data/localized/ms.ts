@@ -921,7 +921,7 @@ export const pack: LocalizedContentPack = {
         },
         {
           question: 'Apakah alatan yang paling sesuai untuk time-boxing pasukan?',
-          answer: 'Gabungan terbaik adalah kalendar kongsi untuk kebolehlihatan blok masa, alat pengurusan projek untuk pengagihan tugas, dan aplikasi time-boxing khusus seperti Chrobox untuk pelaksanaan individu. Penyegerakan rentas platform Chrobox memastikan semua ahli pasukan — sama ada menggunakan iOS, macOS, atau bekerja secara jarak jauh — berkongsi struktur masa yang sama tanpa sebarang masalah.',
+          answer: 'Gabungan terbaik ialah kalendar bersama untuk menampakkan blok, alat pengurusan projek untuk mengagihkan tugas dan aplikasi time-boxing peribadi untuk pelaksanaan individu. Chrobox mengendalikan bahagian terakhir: ia perancang peribadi untuk iPhone dan Android tanpa ruang kerja bersama, jadi blok bersama pasukan kekal dalam kalendar bersama dan setiap orang merancang kotak masa sendiri di sekelilingnya.',
         },
       ],
     },
@@ -3158,7 +3158,7 @@ Time-boxing mempunyai satu pandangan mendasar: tugasan akan menghabiskan sebanya
 
 ## Bermula dengan Chrobox
 
-Chrobox direka khusus untuk pemula dan pakar time-boxing. Aplikasi ini membimbing anda melalui pembinaan kotak masa pertama anda, menjejak masa sebenar anda secara automatik, dan memberikan wawasan mingguan tentang pola anda. Tersedia pada iOS dan macOS dengan penyegerakan masa nyata, jadi rancangan anda sentiasa bersama anda.
+Chrobox ialah aplikasi iPhone dan Android yang dibina di sekitar rutin ini. Anda meletakkan setiap tugas pada garis masa harian dengan masa mula dan tempoh, menerima pemberitahuan apabila kotak masa bermula, dan boleh memulakan pemasa fokus yang mengira detik sekali mengikut tempoh kotak masa. Semakan harian yang ringkas menutup hari. Statistik terperinci ialah sebahagian daripada Pro.
 
 Mulakan dengan tiga kotak masa esok: satu untuk tugasan paling penting anda, satu untuk e-mel, dan satu penampan. Itu sahaja. Bina dari situ.
 `,
@@ -3194,9 +3194,9 @@ Pasukan Agile sudah pun menggunakan time-boxing pada tahap sprint (kotak 2 mingg
 
 Pasukan mengandungi kedua-dua orang yang aktif pada waktu pagi dan orang yang aktif pada waktu petang, kedua-dua pakar deep work dan generalis kolaboratif. Sistem time-boxing pasukan yang baik mengakomodasi ini dengan mentakrifkan tempoh ketersediaan berkongsi (cth., 10 pagi-12 tengah hari dan 2-4 petang untuk kerjasama) sambil membiarkan baki masa untuk autonomi individu.
 
-## Penyelarasan Merentas Platform dengan Chrobox
+## Peranan Chrobox dalam Pasukan
 
-Salah satu titik geseran terbesar dalam time-boxing pasukan ialah pemecahan alat — sesetengah ahli pasukan menggunakan iOS, yang lain macOS, sesetengah bekerja secara jarak jauh. Penyegerakan merentas platform Chrobox memastikan struktur masa konsisten tidak kira peranti atau lokasi. Apabila blok pasukan ditetapkan, semua orang dapat melihatnya. Apabila kotak masa selesai, data tersedia untuk pelaporan peringkat pasukan.
+Chrobox ialah perancang peribadi untuk iPhone dan Android, bukan alat pasukan: tiada ruang kerja bersama, dan ahli pasukan tidak dapat melihat kotak masa satu sama lain di dalamnya. Dalam pasukan, Chrobox mengendalikan bahagian individu. Simpan blok bersama pasukan, seperti mesyuarat pagi dan tetingkap kerjasama, dalam kalendar bersama. Jika kalendar itu ada dalam telefon anda, Chrobox memaparkan acaranya pada garis masa harian anda, jadi anda boleh meletakkan kotak masa kerja mendalam anda sendiri di celah-celahnya.
 
 ## Mengukur Kejayaan Time-Boxing Pasukan
 
