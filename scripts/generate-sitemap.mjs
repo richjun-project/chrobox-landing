@@ -43,6 +43,10 @@ function escapeXml(value) {
 // revised on their own schedule (group.localeLastmod: one date for all of them, or
 // a date per locale when each locale has its own source).
 function lastmodFor(group, localeCode) {
+  // /ko/blog shows Korean cards only, so a list group may give ko its own date.
+  if (localeCode === 'ko' && typeof group.localeLastmod === 'object' && group.localeLastmod?.ko) {
+    return group.localeLastmod.ko;
+  }
   if (!group.localeLastmod || localeCode === 'en' || localeCode === 'ko') {
     return group.lastmod;
   }

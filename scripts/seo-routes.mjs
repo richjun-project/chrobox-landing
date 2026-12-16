@@ -216,7 +216,14 @@ const today = () => new Date().toISOString().slice(0, 10);
 
 function git(args) {
   try {
-    return execFileSync('git', args, { cwd: PROJECT_ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+    // `git log -p` over the blog sources runs to megabytes; the 1 MB default would
+    // throw and read as "no history".
+    return execFileSync('git', args, {
+      cwd: PROJECT_ROOT,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+      maxBuffer: 512 * 1024 * 1024,
+    }).trim();
   } catch {
     return undefined;
   }
@@ -295,6 +302,74 @@ function listingChangeDates(relativePath) {
 }
 
 const latestListingDate = (relativePaths) => relativePaths.flatMap(listingChangeDates).sort().pop();
+
+/*
+ * /blog shows English cards only and /ko/blog Korean cards only, but every blog source
+ * holds both languages, so one shared date moved /blog whenever a Korean card changed
+ * (12/16: retitling a Korean daily post, and every Korean publish day before that).
+ * Each changed card line is credited to the list it shows on: a title or excerpt with
+ * Hangul is a Korean card, one without is an English card. A category value is not
+ * always in the card's language, so a category change without Hangul counts for both.
+ */
+const HANGUL = /[\uac00-\ud7a3]/;
+const CARD_DIFF_LINE = /^[+-]\s*(title|excerpt|category):(.*)$/;
+
+function listingChangeDatesByLang(relativePath) {
+  const key = `listing-lang:${relativePath}`;
+
+  if (!(key in resolvedDates)) {
+    const found = { en: new Set(), ko: new Set() };
+    const parse = (patch, fixedDate) => {
+      let date = fixedDate;
+      let skip = false;
+      for (const line of (patch ?? '').split('\n')) {
+        const header = line.match(/^@@@ ([0-9a-f]{40}) (\d{4}-\d{2}-\d{2})$/);
+        if (header) {
+          [, , date] = header;
+          skip = SHALLOW_BOUNDARY.has(header[1]);
+          continue;
+        }
+        if (skip || !date || line.startsWith('+++') || line.startsWith('---')) continue;
+        const card = line.match(CARD_DIFF_LINE);
+        if (!card) continue;
+        if (HANGUL.test(card[2])) found.ko.add(date);
+        else if (card[1] === 'category') {
+          found.en.add(date);
+          found.ko.add(date);
+        } else found.en.add(date);
+      }
+    };
+    parse(git(['log', '-p', '-U0', '--format=@@@ %H %cs', `-G${LISTING_LINE}`, '--', relativePath]));
+    // Uncommitted card edits (local build) — today is the honest date.
+    parse(git(['diff', 'HEAD', '-U0', '--', relativePath]), today());
+    // A shallow clone cuts the history short; the committed manifest has the rest.
+    const recorded = IS_SHALLOW && manifest[key] && typeof manifest[key] === 'object' ? manifest[key] : {};
+    resolvedDates[key] = Object.fromEntries(
+      ['en', 'ko'].map((lang) => [lang, [...new Set([...found[lang], ...(recorded[lang] ?? [])])].sort()]),
+    );
+  }
+
+  return resolvedDates[key];
+}
+
+/** Publish dates of the en and ko posts, each read with the `lang` of its own entry. */
+function publishedByLang(relativePaths) {
+  const published = { en: [], ko: [] };
+
+  for (const relativePath of relativePaths) {
+    const source = readProjectFile(relativePath);
+    const starts = [...source.matchAll(/slug:\s*['"`]([^'"`]+)['"`]/g)].map((match) => match.index);
+
+    starts.forEach((start, index) => {
+      const entry = source.slice(start, starts[index + 1] ?? source.length);
+      const lang = entry.match(/\blang:\s*['"`](en|ko)['"`]/)?.[1];
+      const date = entry.match(/\bdate:\s*['"`](\d{4}-\d{2}-\d{2})['"`]/)?.[1];
+      if (lang && date) published[lang].push(date);
+    });
+  }
+
+  return published;
+}
 
 /** Full-history builds refresh the committed manifest that shallow CI builds fall back to. */
 export function writeLastmodManifest() {
@@ -404,11 +479,13 @@ export function getSeoRouteGroups() {
       return [locale.code, [sharedPackDate, packCardDate, latestTranslatedPostPublished].filter(Boolean).sort().pop()];
     }),
   );
-  const allBlogEntries = extractBlogEntries(BLOG_SOURCES);
-  const blogListLastmod = [latestListingDate(BLOG_SOURCES), ...allBlogEntries.map((entry) => entry.published)]
-    .filter(Boolean)
-    .sort()
-    .pop() ?? blogLastmod;
+  const published = publishedByLang(BLOG_SOURCES);
+  const listLastmod = (lang) => [
+    ...BLOG_SOURCES.flatMap((source) => listingChangeDatesByLang(source)[lang]),
+    ...published[lang],
+  ].filter(Boolean).sort().pop() ?? blogLastmod;
+  const blogListLastmod = listLastmod('en');
+  const koBlogListLastmod = listLastmod('ko');
   // A member's revision counts for a category page only if it changed the member's card
   // that day — a revision that kept the title and excerpt leaves the page as it was.
   const allPackCardDates = new Set(
@@ -448,7 +525,7 @@ export function getSeoRouteGroups() {
       changefreq: 'weekly',
       priority: '0.9',
       lastmod: blogListLastmod,
-      localeLastmod: localeBlogListLastmod,
+      localeLastmod: { ...localeBlogListLastmod, ko: koBlogListLastmod },
       section: 'pages',
     }),
     routeGroup('/templates', { changefreq: 'weekly', priority: '0.9', lastmod: templateLastmod, section: 'pages' }),
