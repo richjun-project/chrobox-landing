@@ -309,7 +309,9 @@ const latestListingDate = (relativePaths) => relativePaths.flatMap(listingChange
  * (12/16: retitling a Korean daily post, and every Korean publish day before that).
  * Each changed card line is credited to the list it shows on: a title or excerpt with
  * Hangul is a Korean card, one without is an English card. A category value is not
- * always in the card's language, so a category change without Hangul counts for both.
+ * always in the card's language, so it follows the title or excerpt changed in the same
+ * hunk (a new post adds all three together); changed on its own, it counts for both.
+ * Crediting it to both every time moved /ko/blog on each English publish day (12/17).
  */
 const HANGUL = /[\uac00-\ud7a3]/;
 const CARD_DIFF_LINE = /^[+-]\s*(title|excerpt|category):(.*)$/;
@@ -322,8 +324,17 @@ function listingChangeDatesByLang(relativePath) {
     const parse = (patch, fixedDate) => {
       let date = fixedDate;
       let skip = false;
+      let hunk = { card: false, category: false };
+      const endHunk = () => {
+        if (hunk.category && !hunk.card) {
+          found.en.add(date);
+          found.ko.add(date);
+        }
+        hunk = { card: false, category: false };
+      };
       for (const line of (patch ?? '').split('\n')) {
         const header = line.match(/^@@@ ([0-9a-f]{40}) (\d{4}-\d{2}-\d{2})$/);
+        if (header || line.startsWith('@@ ')) endHunk();
         if (header) {
           [, , date] = header;
           skip = SHALLOW_BOUNDARY.has(header[1]);
@@ -332,12 +343,14 @@ function listingChangeDatesByLang(relativePath) {
         if (skip || !date || line.startsWith('+++') || line.startsWith('---')) continue;
         const card = line.match(CARD_DIFF_LINE);
         if (!card) continue;
-        if (HANGUL.test(card[2])) found.ko.add(date);
-        else if (card[1] === 'category') {
-          found.en.add(date);
-          found.ko.add(date);
-        } else found.en.add(date);
+        if (card[1] === 'category' && !HANGUL.test(card[2])) {
+          hunk.category = true;
+          continue;
+        }
+        hunk.card = true;
+        found[HANGUL.test(card[2]) ? 'ko' : 'en'].add(date);
       }
+      endHunk();
     };
     parse(git(['log', '-p', '-U0', '--format=@@@ %H %cs', `-G${LISTING_LINE}`, '--', relativePath]));
     // Uncommitted card edits (local build) — today is the honest date.
